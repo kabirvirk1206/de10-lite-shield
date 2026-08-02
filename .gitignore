@@ -1,0 +1,11 @@
+# EasyEDA / fab outputs
+*.bak
+*.zip
+!hardware/**/*.zip
+# Quartus
+db/
+incremental_db/
+output_files/
+*.qws
+.DS_Store
+Thumbs.db
