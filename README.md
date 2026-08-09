@@ -3,6 +3,7 @@
 An Arduino-form-factor shield for the DE10-Lite's 3.3 V Arduino header, designed in EasyEDA and assembled by JLCPCB. Based on Robert Feranec's "How to Make Custom Board: Arduino Shield in 2 Hours", redesigned to be 3.3 V-safe.
 
 <!-- photo:start -->
+![DE10-Lite shield, top](docs/img/pcb-top.png)
 <!-- photo:end -->
 
 <!-- results:start -->
@@ -44,7 +45,7 @@ Also needed for bring-up: male headers (2 × 8, 1 × 10, 1 × 6 pin), a jumper c
 
 ## Build and run
 
-- `hardware/`: EasyEDA source, schematic PDF, Gerbers, BOM and pick-and-place, ready to order from JLCPCB.
+- `hardware/`: EasyEDA schematic and PCB source. Open them in EasyEDA Standard (File → Open → EasyEDA Source), then generate Gerbers, BOM and pick-and-place to order from JLCPCB.
 - `fpga/`: Quartus bring-up designs (LED, TMP75 read, servo sweep, MOSFET switch).
 
 ## Verification
@@ -58,7 +59,11 @@ Bring-up order:
 
 ## Photos and captures
 
-<!-- top of the board, plugged into the DE10-Lite, servo or MOSFET load in use -->
+### Schematic
+
+![Schematic](docs/img/schematic.png)
+
+<!-- photos of the assembled board on the DE10-Lite go here -->
 
 ## Credits
 
