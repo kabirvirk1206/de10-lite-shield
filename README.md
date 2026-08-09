@@ -29,12 +29,18 @@ Blocks: power LED, user LED, 2 servo headers, external power input with an EXT/5
 
 ## Hardware
 
-| Part | Notes |
-|---|---|
-| JLC-assembled board | TMP75, IRLB8721PBF-VB, S1A, 100 µF tantalum, 0805 LEDs/resistors/caps |
-| Male headers | 2 × 8, 1 × 10, 1 × 6 pin |
-| Jumper cap | J8 power select |
-| SG90, 5 V adapter, small load | bring-up |
+| Block | Parts | Arduino pin |
+|---|---|---|
+| Power LED | LED1 green 0805, R1 560 Ω, on +3V3 | always on |
+| User LED | LED2 HL-PSC-2012U36FC, R5 560 Ω, on +3V3 | D8 (active low) |
+| Temperature sensor | U1 TMP75AIDR, R2–R4 10 kΩ pull-ups to +3V3, C2 100 nF | A4/SDA, A5/SCL, ALERT on D2 |
+| MOSFET output | Q1 IRLB8721PBF, R6 0 Ω gate, R7 10 kΩ pull-down, D1 S1A-13-F flyback, C4 100 nF, header J5 | D6 |
+| Servo 1 / Servo 2 | J6 / J7 3-pin headers, C5 / C6 100 nF | D4 / D7 |
+| External power | J9 2-pin input, C1 100 nF | +V_EXT |
+| Power select | J8 3-pin jumper (+5V or +V_EXT → HDR_PWR), C3 100 µF | feeds servos + MOSFET load |
+| Headers | J1 (8-pin power), J2 (6-pin analog), J3 (8-pin), J4 (10-pin) | Arduino Uno R3 layout |
+
+Also needed for bring-up: male headers (2 × 8, 1 × 10, 1 × 6 pin), a jumper cap for J8, an SG90, a 5 V adapter and a small load for the MOSFET.
 
 ## Build and run
 
