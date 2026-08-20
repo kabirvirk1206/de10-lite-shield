@@ -46,7 +46,6 @@ Also needed for bring-up: male headers (2 × 8, 1 × 10, 1 × 6 pin), a jumper c
 ## Build and run
 
 - `hardware/`: EasyEDA schematic and PCB source. Open them in EasyEDA Standard (File → Open → EasyEDA Source), then generate Gerbers, BOM and pick-and-place to order from JLCPCB.
-- `fpga/`: Quartus bring-up designs (LED, TMP75 read, servo sweep, MOSFET switch).
 
 ## Verification
 
@@ -76,7 +75,6 @@ Based on Robert Feranec's Arduino shield course.
 ## Repo layout
 
 ```
-hardware/  EasyEDA source, schematic PDF, Gerbers, BOM, pick-and-place
-fpga/      Quartus bring-up designs
-docs/      bring-up checklist, captures, photos
+hardware/  EasyEDA schematic + PCB source
+docs/img/  photo, PCB render, schematic
 ```
