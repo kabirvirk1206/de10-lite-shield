@@ -7,6 +7,16 @@ A custom Arduino-form-factor shield for the DE10-Lite (MAX 10 FPGA), designed in
 <!-- photo:end -->
 
 <!-- results:start -->
+## Results
+
+| Metric | Value | How measured |
+|---|---|---|
+| Blocks brought up | 4 (LED, TMP75, servo, MOSFET) | each top programmed on the board, checked against the pass column below |
+| TMP75 over I²C | ACK at 0x48, reads 23.2 °C at room temperature | block 2 on hardware, HEX displays |
+| I²C read path | PASS, temp_raw = 0x174 → "23.2C" | Icarus, `tb_b2_tmp75` with a behavioural TMP75 |
+| Wrong-address detection | NACK flagged on LEDR0 | Icarus, `tb_b2_tmp75` with `SLAVE_ADDR=73` |
+| Servo pulse | 1.0000 ms (SW=0) to 1.9996 ms (SW=255), 20.000 ms period | Icarus, `tb_b3_b4` (50,000 / 99,980 of 1,000,000 clocks) |
+| MOSFET PWM | 1000.0 Hz, 49.9 % at SW=128, 256 duty steps | Icarus, `tb_b3_b4` |
 <!-- results:end -->
 
 ## How it works
@@ -114,6 +124,12 @@ Hardware bring-up order:
 5. switch a load through the MOSFET (block 4)
 
 <!-- notes:start -->
+### Bring-up notes
+
+| Symptom | Cause | Fix | Confirmed by |
+|---|---|---|---|
+| A4/A5 on the DE10-Lite go to the ADC, not to FPGA pins, so Uno-style I²C on A4/A5 would not work (caught while mapping pins, before it failed) | DE10-Lite header wiring | I²C on the top-row SDA/SCL, `arduino_io[14]` / `[15]` | TMP75 ACKed at 0x48 and read 23.2 °C |
+| Grey, grainy joints on MOSFET Q1; solder melted slowly | not enough heat, old solder on the pad | cleared with solder wick, re-flowed with flux and a hotter tip | continuity check |
 <!-- notes:end -->
 
 ## Photos and captures
