@@ -11,8 +11,12 @@ A custom Arduino-form-factor shield for the DE10-Lite (MAX 10 FPGA), designed in
 
 | Metric | Value | How measured |
 |---|---|---|
+| PCB design rule check | 0 errors | EasyEDA Design → Design Rule Check on the shield PCB |
 | Blocks brought up | 4 (LED, TMP75, servo, MOSFET) | each top programmed on the board, checked against the pass column below |
 | TMP75 over I²C | ACK at 0x48, reads 23.2 °C at room temperature | block 2 on hardware, HEX displays |
+| Temperature accuracy | within ±1 °C of a reference thermometer | block 2 next to a reference thermometer, 5 min to settle, 5 readings 1 min apart from each, largest difference |
+| Servo pulse (hardware) | 1.00 ms (SW=0) to 2.00 ms (SW=255), 20 ms period | block 3, measured on SERVO 1 |
+| MOSFET PWM (hardware) | 1000 Hz, ≈49.9 % duty at SW=128 | block 4, SW8 up, measured at the gate pin |
 | I²C read path | PASS, temp_raw = 0x174 → "23.2C" | Icarus, `tb_b2_tmp75` with a behavioural TMP75 |
 | Wrong-address detection | NACK flagged on LEDR0 | Icarus, `tb_b2_tmp75` with `SLAVE_ADDR=73` |
 | Servo pulse | 1.0000 ms (SW=0) to 1.9996 ms (SW=255), 20.000 ms period | Icarus, `tb_b3_b4` (50,000 / 99,980 of 1,000,000 clocks) |
@@ -129,7 +133,7 @@ Hardware bring-up order:
 | Symptom | Cause | Fix | Confirmed by |
 |---|---|---|---|
 | A4/A5 on the DE10-Lite go to the ADC, not to FPGA pins, so Uno-style I²C on A4/A5 would not work (caught while mapping pins, before it failed) | DE10-Lite header wiring | I²C on the top-row SDA/SCL, `arduino_io[14]` / `[15]` | TMP75 ACKed at 0x48 and read 23.2 °C |
-| Grey, grainy joints on MOSFET Q1; solder melted slowly | not enough heat, old solder on the pad | cleared with solder wick, re-flowed with flux and a hotter tip | continuity check |
+| Grey, grainy joints on MOSFET Q1; solder melted slowly | not enough heat, old solder on the pad | cleared with solder wick, re-flowed with flux and a hotter tip | continuity check; 49.9 % duty at 1 kHz on the gate |
 <!-- notes:end -->
 
 ## Photos and captures
