@@ -1,4 +1,4 @@
-# de10-lite-shield
+# DE10-Lite FPGA Shield: Custom PCB with I²C Master
 
 A custom Arduino-form-factor shield for the DE10-Lite (MAX 10 FPGA), designed in EasyEDA and assembled by JLCPCB, plus the SystemVerilog that brings up each block: a user LED, a TMP75 temperature sensor over I²C, two servo outputs and a MOSFET low-side switch with PWM. The PCB is based on Robert Feranec's "How to Make Custom Board: Arduino Shield in 2 Hours", redesigned to be 3.3 V-safe.
 
