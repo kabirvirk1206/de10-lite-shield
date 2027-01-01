@@ -15,8 +15,9 @@ A custom Arduino-form-factor shield for the DE10-Lite (MAX 10 FPGA), designed in
 | Blocks brought up | 4 (LED, TMP75, servo, MOSFET) | each top programmed on the board, checked against the pass column below |
 | TMP75 over I²C | ACK at 0x48, reads 23.2 °C at room temperature | block 2 on hardware, HEX displays |
 | Temperature accuracy | within ±1 °C of a reference thermometer | block 2 next to a reference thermometer, 5 min to settle, 5 readings 1 min apart from each, largest difference |
-| Servo pulse (hardware) | 1.00 ms (SW=0) to 2.00 ms (SW=255), 20 ms period | block 3, measured on SERVO 1 |
-| MOSFET PWM (hardware) | 1000 Hz, ≈49.9 % duty at SW=128 | block 4, SW8 up, measured at the gate pin |
+| I²C clock (SCL) | 100 kHz by design, 98 kHz measured | logic analyzer on SCL during a TMP75 read (block 2) |
+| Servo pulse (hardware) | 1.00 ms (SW=0) to 2.00 ms (SW=255), 20 ms period | block 3, measured on SERVO 1, re-measured on the logic analyzer |
+| MOSFET PWM (hardware) | 1000 Hz, ≈49.9 % duty at SW=128 | block 4, SW8 up, measured at the gate pin, re-measured on the logic analyzer (about 50 %) |
 | I²C read path | PASS, temp_raw = 0x174 → "23.2C" | Icarus, `tb_b2_tmp75` with a behavioural TMP75 |
 | Wrong-address detection | NACK flagged on LEDR0 | Icarus, `tb_b2_tmp75` with `SLAVE_ADDR=73` |
 | Servo pulse | 1.0000 ms (SW=0) to 1.9996 ms (SW=255), 20.000 ms period | Icarus, `tb_b3_b4` (50,000 / 99,980 of 1,000,000 clocks) |
